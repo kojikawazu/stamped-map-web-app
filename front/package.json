@@ -50,7 +50,7 @@
     "@types/pg": "^8.23.1",
     "@vitest/coverage-v8": "^4.1.12",
     "@vue/test-utils": "^2.5.1",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^63.3.3",
