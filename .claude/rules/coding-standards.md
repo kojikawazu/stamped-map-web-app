@@ -16,6 +16,7 @@ globs:
 ## 依存パッケージの管理
 
 - **更新は Dependabot に任せる**（`.github/dependabot.yml` の npm、`front/`・週次）。minor / patch は 1 本の PR にまとめ、major はパッケージごとの個別 PR で受け取り、リリースノートで破壊的変更を確認してから上げる。
+  - 実行環境や上位パッケージの都合で上げられない major は、`dependabot.yml` の `ignore` に**理由と外す条件**を書いて止める（`@types/node` は `engines.node` の最小メジャーに合わせる。`h3` は nitropack の要求に合わせる）。
 - **lockfile を放置しない。** 指定範囲内の更新を溜めると、間接依存の脆弱性 alert が積み上がる（#112 では 146 件まで溜まり、範囲内の更新だけで大半が解消した）。
 - **間接依存の脆弱性を `pnpm.overrides` で直すのは、同じメジャー（0.x は同じマイナー）の修正版に上げる場合に限る。** メジャーを跨ぐ override は、依存元が想定していない版を差し込むことになるため入れない（依存元の更新を待つか、影響を評価して dismiss する）。
   - `package.json` にはコメントを書けないため、追加した override の理由は PR 本文に残す。

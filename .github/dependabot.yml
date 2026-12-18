@@ -39,5 +39,16 @@ updates:
         update-types:
           - minor
           - patch
+    # マージできないと分かっているメジャー更新は受け取らない（毎週 PR が作り直されるのを防ぐ）。
+    ignore:
+      # 型は実行環境（package.json の engines.node の最小メジャー）に合わせる。
+      # 先のメジャーの型を入れると、本番の Node.js に無い API を使っても型チェックを通ってしまう。
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+      # サーバーの実体は nitropack が要求する h3 1 系。nitropack が 2 系へ移ったら外す。
+      - dependency-name: h3
+        update-types:
+          - version-update:semver-major
     commit-message:
       prefix: chore(deps)
